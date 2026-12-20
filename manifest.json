@@ -1,0 +1,11 @@
+{
+  "name": "Saberes de Coração",
+  "short_name": "Saberes Wiki",
+  "description": "Wiki de saberes ancestrais — Gnose, Hermetismo, Teosofia, Cristianismo Primitivo, Éter, Epigenética, Metacognição, Pineal, Consciência Crística, Práticas, Jornada da Consciência e Vida Verdadeira",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
+  "orientation": "any",
+  "icons": []
+}

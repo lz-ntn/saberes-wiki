@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia Modo A — Comunicação Cliente-Servidor</title>
+  <meta name="description" content="Guia passo a passo para aprender comunicação cliente-servidor com JSON estático">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .guia { max-width:800px; margin:0 auto; padding:2rem 1rem; }
+    .guia h1 { font-size:2rem; margin-bottom:.5rem; }
+    .guia h2 { font-size:1.3rem; margin-top:2.5rem; border-bottom:1px solid var(--border); padding-bottom:.3rem; }
+    .guia h3 { font-size:1.1rem; margin-top:1.5rem; }
+    .guia p, .guia li { margin-bottom:.8rem; }
+    .guia ul, .guia ol { margin-left:1.5rem; }
+    .guia pre {
+      background:#0d1117; border:1px solid var(--border); border-radius:6px;
+      padding:1rem; overflow-x:auto; font-size:.85rem; line-height:1.5;
+      margin:1rem 0;
+    }
+    .guia code { font-family:'Fira Code','Consolas',monospace; font-size:.85rem; }
+    .guia pre code { background:none; padding:0; }
+    .guia blockquote {
+      border-left:3px solid var(--accent); padding-left:1rem;
+      margin:1rem 0; color:var(--text-dim); font-style:italic;
+    }
+    .guia .info-box { margin:1.5rem 0; }
+    .guia img { max-width:100%; border-radius:6px; margin:1rem 0; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <a href="index.html" class="logo"><span>🕉️</span><span class="logo-text">Saberes de Coração</span></a>
+      <div class="header-actions">
+        <a href="index.html" class="btn-icon">🏠 Início</a>
+        <a href="wiki.html" class="btn-icon">📚 Wiki</a>
+      </div>
+    </div>
+  </header>
+  <main class="guia">
+    <h1>Guia Completo: Comunicação Cliente-Servidor — Modo A</h1>
+    <p style="color:var(--text-dim);font-size:1.05rem">Aprenda desenvolvimento web construindo do zero o mesmo sistema que o Saberes de Coração usa.</p>
+
+    <div class="info-box" style="margin-top:1.5rem">
+      <strong>🎯 Para quem é este guia?</strong><br>
+      Para você que está aprendendo desenvolvimento web e quer entender <strong>como o frontend (navegador) conversa com o backend (servidor)</strong> — sem frameworks, sem mistério, do jeito mais direto possível.
+    </div>
+
+    <h2>O que você vai aprender</h2>
+    <ol>
+      <li>O que é cliente, o que é servidor</li>
+      <li>O que é HTTP e fetch()</li>
+      <li>Como carregar dados de um JSON</li>
+      <li>Como exibir esses dados no HTML</li>
+      <li>Como filtrar, buscar e navegar entre páginas</li>
+      <li>Como transformar isso em um site completo</li>
+    </ol>
+
+    <h2>Mão na massa: Projeto Guiado</h2>
+
+    <h3>Passo 1: Estrutura de pastas</h3>
+    <p>Crie uma pasta para o projeto:</p>
+    <pre><code>meu-primeiro-wiki/
+├── index.html
+├── dados.json
+└── style.css</code></pre>
+    <p>Só isso. Nada de npm, node_modules, React, Vue ou qualquer coisa. <strong>Apenas 3 arquivos.</strong></p>
+
+    <h3>Passo 2: O arquivo de dados (simulando o "servidor")</h3>
+    <p>Crie <code>dados.json</code>:</p>
+    <pre><code>{
+  "saberes": [
+    {
+      "id": "gnose-1",
+      "titulo": "O Que é Gnose?",
+      "descricao": "Conhecimento direto da natureza divina",
+      "nivel": "iniciante",
+      "tags": ["gnose", "conhecimento"],
+      "conteudo": "Gnose significa conhecimento em grego. É o conhecimento direto e experiencial, não apenas intelectual.",
+      "conexoes": ["hermetismo-1"]
+    },
+    {
+      "id": "hermetismo-1",
+      "titulo": "Os Sete Princípios",
+      "descricao": "As leis fundamentais do universo segundo o Kybalion",
+      "nivel": "iniciante",
+      "tags": ["hermetismo", "leis"],
+      "conteudo": "Mentalismo, Correspondência, Vibração, Polaridade, Ritmo, Causa e Efeito, Gênero.",
+      "conexoes": ["gnose-1"]
+    },
+    {
+      "id": "epigenetica-1",
+      "titulo": "O Que é Epigenética?",
+      "descricao": "A ciência das mudanças na expressão gênica",
+      "nivel": "iniciante",
+      "tags": ["ciencia", "epigenetica"],
+      "conteudo": "Estudo das mudanças na atividade dos genes que não alteram a sequência do DNA.",
+      "conexoes": []
+    }
+  ]
+}</code></pre>
+
+    <div class="info-box blue">
+      <strong>💡 Conceito-chave:</strong> Este JSON é seu "banco de dados". Num site real, ele viria de um servidor. Aqui, é um arquivo estático — mesma lógica, zero complicação.
+    </div>
+
+    <h3>Passo 3: CSS básico</h3>
+    <p><code>style.css</code> — estilos limpos para seu wiki:</p>
+    <pre><code>* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #0d1117;
+  color: #e6edf3;
+  line-height: 1.6;
+  padding: 2rem;
+}
+h1 { margin-bottom: 1rem; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+.card {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: all .2s;
+}
+.card:hover { border-color: #58a6ff; transform: translateY(-2px); }
+.card h3 { font-size: 1.1rem; margin-bottom: .3rem; }
+.card p { font-size: .9rem; color: #8b949e; }
+.tag {
+  display: inline-block;
+  padding: .15rem .5rem;
+  border-radius: 10px;
+  font-size: .75rem;
+  background: rgba(88,166,255,.12);
+  color: #58a6ff;
+  margin-right: .3rem;
+}</code></pre>
+
+    <h3>Passo 4: O HTML — estrutura da página</h3>
+    <p><code>index.html</code> — veja como é simples:</p>
+    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Meu Primeiro Wiki&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;📚 Meu Primeiro Wiki&lt;/h1&gt;
+
+  &lt;!-- Caixa de busca --&gt;
+  &lt;input type="text" id="busca" placeholder="Buscar saberes..."
+         style="width:100%;padding:.75rem;margin-bottom:1.5rem;..."&gt;
+
+  &lt;!-- Grid de cards (preenchido pelo JavaScript) --&gt;
+  &lt;div id="grid" class="grid"&gt;&lt;/div&gt;
+
+  &lt;!-- Área de detalhes (aparece ao clicar) --&gt;
+  &lt;div id="detalhes" style="display:none;"&gt;&lt;/div&gt;
+
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+    <h3>Passo 5: O JavaScript — o coração da comunicação</h3>
+    <p><code>script.js</code> — aqui é onde o cliente conversa com o servidor:</p>
+    <pre><code>// PASSO 1: Buscar os dados do "servidor" (arquivo JSON)
+let dados = [];
+
+async function carregarDados() {
+  const resposta = await fetch('dados.json');
+  dados = await resposta.json();
+  renderizarCards(dados.saberes);
+}
+
+// PASSO 2: Renderizar os cards no HTML
+function renderizarCards(saberes) {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = saberes.map(saber =&gt; `
+    &lt;div class="card" onclick="mostrarDetalhe('${saber.id}')"&gt;
+      &lt;h3&gt;${saber.titulo}&lt;/h3&gt;
+      &lt;p&gt;${saber.descricao}&lt;/p&gt;
+      &lt;div&gt;
+        ${saber.tags.map(t =&gt; `&lt;span class="tag"&gt;${t}&lt;/span&gt;`).join('')}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  `).join('');
+}
+
+// PASSO 3: Mostrar detalhes ao clicar
+function mostrarDetalhe(id) {
+  const saber = dados.sabores.find(s =&gt; s.id === id);
+  const detalhes = document.getElementById('detalhes');
+  document.getElementById('grid').style.display = 'none';
+  detalhes.style.display = 'block';
+  detalhes.innerHTML = `
+    &lt;a onclick="voltar()" style="cursor:pointer;color:#58a6ff"&gt;← Voltar&lt;/a&gt;
+    &lt;h2&gt;${saber.titulo}&lt;/h2&gt;
+    &lt;p&gt;${saber.conteudo}&lt;/p&gt;
+  `;
+}
+
+function voltar() {
+  document.getElementById('grid').style.display = 'grid';
+  document.getElementById('detalhes').style.display = 'none';
+}
+
+// PASSO 4: Busca ao vivo
+document.getElementById('busca').addEventListener('input', function() {
+  const termo = this.value.toLowerCase();
+  const filtrados = dados.saberes.filter(s =&gt;
+    s.titulo.toLowerCase().includes(termo) ||
+    s.descricao.toLowerCase().includes(termo) ||
+    s.tags.some(t =&gt; t.toLowerCase().includes(termo))
+  );
+  renderizarCards(filtrados);
+});
+
+// INICIAR: Carregar dados quando a página abrir
+carregarDados();</code></pre>
+
+    <h2>Explicação Linha a Linha</h2>
+
+    <h3>O que é <code>fetch()</code>?</h3>
+    <pre><code>const resposta = await fetch('dados.json');
+dados = await resposta.json();</code></pre>
+    <p><code>fetch()</code> é o JavaScript perguntando: <em>"Servidor, me manda este arquivo"</em>. O <code>await</code> diz: <em>"Espere a resposta chegar"</em>. <code>resposta.json()</code> converte o texto recebido em objeto JavaScript.</p>
+
+    <div class="info-box green">
+      <strong>✅ Isto é comunicação cliente-servidor.</strong> O cliente (navegador) pediu, o servidor (mesmo que seja seu próprio computador) respondeu.
+    </div>
+
+    <h3>Fluxo completo:</h3>
+    <pre><code>1. Usuário abre index.html
+2. &lt;script src="script.js"&gt; carrega e executa
+3. carregarDados() → fetch('dados.json') → servidor envia o JSON
+4. dados.saberes é populado (3 itens no exemplo)
+5. renderizarCards() desenha os cards no HTML
+6. Usuário digita na busca → filtro → renderiza de novo
+7. Usuário clica num card → mostrarDetalhe() → exibe conteúdo</code></pre>
+
+    <div class="info-box amber">
+      <strong>📝 Diagrama visual do fluxo:</strong><br><br>
+      <pre style="background:transparent;border:none;padding:0;font-size:.9rem">
+  Navegador (cliente)          Servidor (arquivo)
+  ┌──────────────────┐        ┌──────────────────┐
+  │   index.html     │        │   dados.json     │
+  │   script.js      │──fetch→│   (dados)        │
+  │                  │←──JSON─│                  │
+  │   Renderiza      │        └──────────────────┘
+  │   cards + busca  │
+  └──────────────────┘</pre>
+    </div>
+
+    <h2>Desafios para você praticar</h2>
+    <p>Agora que você entendeu o fluxo, tente:</p>
+    <ol>
+      <li><strong>Adicionar mais saberes</strong> ao <code>dados.json</code></li>
+      <li><strong>Adicionar filtro por nível</strong> (botões para "Iniciante", "Avançado")</li>
+      <li><strong>Fazer os cards terem cores diferentes</strong> por categoria</li>
+      <li><strong>Adicionar uma página de "Sobre"</strong> com HTML separado</li>
+      <li><strong>Consumir uma API real</strong> como <code>https://api.github.com/users/seu-nome</code></li>
+    </ol>
+
+    <h2>Como o Saberes de Coração usa isso</h2>
+    <p>No seu wiki <code>Saberes_Wiki/</code>, o Modo A é exatamente isto — mas em escala maior:</p>
+    <pre><code>Saberes_Wiki/
+├── index.html              ← Hub principal
+├── database/
+│   └── dados-unificados.json  ← 39 saberes, 5 categorias (seu "servidor")
+├── css/style.css           ← Estilos
+└── js/app.js               ← fetch() + renderização + busca + navegação</code></pre>
+    <p>O <code>app.js</code> faz o mesmo <code>fetch('database/dados-unificados.json')</code>, depois renderiza cards, filtra, busca, e navega entre páginas individuais.</p>
+
+    <h2>Próximos passos (Modo B — Quando você estiver pronto)</h2>
+    <p>Quando quiser ir além do JSON estático:</p>
+    <ul>
+      <li><strong>Modo B (PHP + MySQL):</strong> Os dados ficam num banco de dados real. O <code>fetch()</code> chama uma URL como <code>php/api/saberes.php</code> que lê do MySQL e retorna JSON.</li>
+      <li><strong>Node.js + Express:</strong> Mesma ideia, mas em JavaScript no servidor.</li>
+      <li><strong>Autenticação:</strong> Adicionar login para usuários marcarem progresso.</li>
+    </ul>
+    <p>Mas primeiro: domine o Modo A. Ele já é um site funcional e completo.</p>
+
+    <blockquote>
+      "O conhecimento que não se compartilha é como a luz sob o alqueire."<br>
+      — Saberes de Coração
+    </blockquote>
+
+    <p style="text-align:center;margin-top:3rem;color:var(--text-dim)">
+      <a href="index.html">← Voltar ao início</a> · <a href="wiki.html">📚 Biblioteca</a>
+    </p>
+  </main>
+</body>
+</html>

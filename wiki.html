@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wiki — Saberes de Coração</title>
+  <meta name="description" content="Índice de todas as páginas wiki">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .wiki-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1rem; }
+    .wiki-entry { background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:1rem; }
+    .wiki-entry h3 { font-size:1rem; margin-bottom:.3rem; }
+    .wiki-entry .cat { font-size:.8rem; color:var(--text-dim); margin-bottom:.3rem; }
+    .wiki-entry p { font-size:.85rem; color:var(--text-dim); margin-bottom:.5rem; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <a href="index.html" class="logo"><span>🕉️</span><span class="logo-text">Saberes de Coração</span></a>
+      <div class="header-actions">
+        <a href="index.html" class="btn-icon">🏠 Início</a>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <h1 style="margin-bottom:.5rem">📚 Índice Wiki</h1>
+    <p style="color:var(--text-dim);margin-bottom:1.5rem">Todas as páginas do Saberes de Coração Wiki — clique para acessar a página individual de cada saber.</p>
+
+    <div id="wiki-pages" class="wiki-grid">
+      <div class="loading">Carregando...</div>
+    </div>
+  </main>
+
+  <script>
+    fetch('database/dados-unificados.json')
+      .then(r => r.json())
+      .then(data => {
+        const cats = {};
+        data.categorias.forEach(c => cats[c.id] = c);
+        const container = document.getElementById('wiki-pages');
+        container.innerHTML = data.saberes.map(s => {
+          const cat = cats[s.categoria_id] || {};
+          return `<div class="wiki-entry" style="border-left:3px solid ${cat.cor || '#fff'}">
+            <h3><a href="wiki/${s.slug}.html" style="color:var(--text)">${s.titulo}</a></h3>
+            <div class="cat" style="color:${cat.cor || '#fff'}">${cat.nome || ''} · ${s.nivel}</div>
+            <p>${s.descricao}</p>
+            <a href="wiki/${s.slug}.html" style="font-size:.85rem">Ler mais →</a>
+          </div>`;
+        }).join('');
+      });
+  </script>
+</body>
+</html>

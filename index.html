@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saberes de Coração — Wiki</title>
+  <meta name="description" content="Wiki de saberes ancestrais — Gnose, Hermetismo, Teosofia, Cristianismo Primitivo, Éter, Epigenética, Metacognição, Pineal, Consciência Crística, Práticas, Jornada da Consciência e Vida Verdadeira">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕉️</text></svg>">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css"> 
+</head>
+<body>
+  <div id="reading-progress"></div>
+  <header class="header">
+    <div class="header-content">
+      <a href="#" class="logo" onclick="go('');return false" aria-label="Início">
+        <span>🕉️</span>
+        <span class="logo-text">Saberes de Coração</span>
+      </a>
+      <div class="header-actions">
+        <button class="btn-icon" onclick="go('biblioteca')" title="Biblioteca" aria-label="Biblioteca">📚</button>
+        <button class="btn-icon" onclick="const q=prompt('Buscar:','');if(q)go('busca/'+encodeURIComponent(q))" title="Buscar" aria-label="Buscar">🔍</button>
+        <button class="btn-icon" id="offlineStatusBtn" title="Status Offline" aria-label="Status Offline">📶</button>
+      </div> 
+    </div>
+  </header>
+  <main class="container" id="main-content">
+    <div class="loading"></div>
+  </main>
+
+  <!--
+    type="module" → permite usar import/export em app.js
+    É um recurso moderno do JavaScript (ES6+).
+    Com module, cada arquivo tem escopo próprio.
+  -->
+  <script type="module" src="js/app.js"></script>
+
+  <!--
+    Script de registro do Service Worker.
+    O Service Worker é o que permite o site funcionar OFFLINE
+    (cacheando arquivos estáticos: HTML, CSS, JS, imagens).
+  -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then((registro) => {
+            console.log('[App] Service Worker registrado! Escopo:', registro.scope);
+          })
+          .catch((erro) => {
+            console.log('[App] Service Worker NÃO registrado:', erro.message);
+          });
+      });
+    }
+  </script>
+
+  <!--
+    Script para mostrar o status offline/online e info do banco local.
+    Chama funções do db.js indiretamente através de eventos.
+  -->
+  <script type="module">
+    import { verificarSuporte, obterInfoArmazenamento } from './js/db.js';
+
+    const btn = document.getElementById('offlineStatusBtn');
+    if (btn) {
+      btn.addEventListener('click', async () => {
+        const suporta = verificarSuporte();
+        if (!suporta) {
+          alert('📶 IndexedDB não suportado neste navegador.');
+          return;
+        }
+        const info = await obterInfoArmazenamento();
+        alert(`📶 Status Offline\n\n${info.mensagem}`);
+      });
+    }
+  </script>
+</body>
+</html>

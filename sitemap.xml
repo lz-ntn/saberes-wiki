@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://saberes-de-coracao.org/index.html</loc><priority>1.0</priority></url>
   <url><loc>https://saberes-de-coracao.org/wiki.html</loc><priority>0.9</priority></url>
+  <url><loc>https://saberes-de-coracao.org/apocrifos.html</loc><priority>0.85</priority></url>
   <url><loc>https://saberes-de-coracao.org/wiki/gnose-o-que-e.html</loc><priority>0.8</priority></url>
   <url><loc>https://saberes-de-coracao.org/wiki/gnose-tres-mundos.html</loc><priority>0.8</priority></url>
   <url><loc>https://saberes-de-coracao.org/wiki/gnose-textos.html</loc><priority>0.8</priority></url>
@@ -62,4 +63,6 @@
   <url><loc>https://saberes-de-coracao.org/wiki/pineal-ciencia-mito.html</loc><priority>0.8</priority></url>
   <url><loc>https://saberes-de-coracao.org/wiki/formas-pensamento-influencias.html</loc><priority>0.8</priority></url>
   <url><loc>https://saberes-de-coracao.org/wiki/psicologia-revolucionaria-muitos-eus.html</loc><priority>0.8</priority></url>
+  <url><loc>https://saberes-de-coracao.org/wiki/gnose-personalidade-essencia-ego.html</loc><priority>0.8</priority></url>
+  <url><loc>https://saberes-de-coracao.org/wiki/gnose-mestres-samael-loja-branca.html</loc><priority>0.8</priority></url>
 </urlset>

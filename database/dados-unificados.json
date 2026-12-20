@@ -1,8 +1,8 @@
 {
   "meta": {
-    "versao": "7.0",
+    "versao": "7.1",
     "atualizado": "2026-12-20",
-    "descricao": "Dados unificados Saberes de Coração v7.0 — 7 categorias: Espírito, Práticas, Ciência, Cosmologia, Jornada, Vida Verdadeira, Tradições. Novos na v7.0: Bentov, Consciência e Espaço-Tempo, Consciência Crística, Kybalion Aplicado, Metacognição, O Jogo da Vida, Pineal, Formas-Pensamento e Psicologia Revolucionária."
+    "descricao": "Dados unificados Saberes de Coração v7.1 — 7 categorias: Espírito, Práticas, Ciência, Cosmologia, Jornada, Vida Verdadeira, Tradições. v7.1: fusão da linha saberes-de-coracao (enriquecimentos jul/2026 + Personalidade/Essência/Ego + Mestres Gnósticos). Biblioteca apócrifa (93 textos) em database/apocrifos.json."
   },
   "categorias": [
     {
@@ -96,7 +96,8 @@
         ],
         "citacoes": [
           "Conhece-te a ti mesmo e conhecerás o universo e os deuses."
-        ]
+        ],
+        "insight": "A Gnose não é uma crença — é uma verificação direta. Enquanto você apenas acredita em algo, continua separado da verdade. Quando você conhece por experiência própria, a separação termina. A pergunta prática é: o que você já experimentou por si mesmo, e o que apenas repete de outros?"
       },
       "praticas": [
         {
@@ -142,7 +143,8 @@
             "simbolo": "🌱",
             "desc": "O ser humano pneumático. A centelha divina que pode ascender e retornar ao Plerooma."
           }
-        ]
+        ],
+        "insight": "A ideia de que existem múltiplos planos de realidade não é mera abstração — você os experiencia diariamente. O mundo material é óbvio. O mundo psíquico (pensamentos, emoções, sonhos) é tão real quanto. E o mundo espiritual é acessível quando a mente se aquieta. Onde você está habitando agora?"
       },
       "praticas": [],
       "conexoes": [
@@ -181,7 +183,8 @@
             "nome": "Hipóstases do Arquon",
             "desc": "Descreve a estrutura do cosmo e a descida da luz."
           }
-        ]
+        ],
+        "insight": "Os textos de Nag Hammadi sobreviveram 1600 anos escondidos no deserto para chegar até você. Isso não é acaso. Cada texto é um convite direto ao pensamento livre — sem a mediação de dogmas ou instituições. Pergunte-se: o que esses escritos despertam em você quando lidos sem filtros?"
       },
       "praticas": [],
       "conexoes": [
@@ -372,7 +375,8 @@
             "desc": "Moléculas que REGULAM quais genes são traduzidos em proteínas.",
             "exemplo": "Dieta rica em ômega-3 afeta microRNAs inflamatórios"
           }
-        ]
+        ],
+        "insight": "Metilação, histonas e RNA não-codificante não são apenas termos técnicos — são os mecanismos pelos quais sua vida se imprime no seu corpo. O estresse crônico não 'se sente' apenas: ele literalmente compacta seus genes de imunidade. A meditação não 'acalma' apenas: ela ativa genes de reparo celular. Conhecimento é poder quando aplicado."
       },
       "praticas": [],
       "conexoes": [
@@ -421,7 +425,8 @@
             "icone": "👥",
             "desc": "Solidão = genes inflamatórios ativados. Comunidade = genes de imunidade fortalecidos."
           }
-        ]
+        ],
+        "insight": "Você não pode mudar seus genes herdados, mas pode influenciar como eles se expressam — todos os dias, a cada escolha. Alimentação, sono, exercício, pensamentos, relacionamentos. A epigenética mostra que o estilo de vida é medicina. A pergunta prática: o que você pode mudar hoje que seus genes agradeceriam amanhã?"
       },
       "praticas": [],
       "conexoes": [
@@ -483,7 +488,8 @@
             "desc": "Coroa - Topo da cabeça"
           }
         ],
-        "aviso": "O despertar de Kundalini deve ser gradual. Despertar abrupto pode causar desconforto. Comece com práticas suaves."
+        "aviso": "O despertar de Kundalini deve ser gradual. Despertar abrupto pode causar desconforto. Comece com práticas suaves.",
+        "insight": "Kundalini não é um conceito exótico — é a energia vital que você já sente quando inspira profundamente, quando tem um insight ou quando o coração se abre. A diferença é que a maioria das pessoas deixa essa energia dormir. Acordá-la exige presença, pureza de intenção e prática consistente. Você já sentiu \"algo subir\" pela coluna em momentos de conexão profunda?"
       },
       "praticas": [],
       "conexoes": [
@@ -512,7 +518,8 @@
           "Equilibra o sistema nervoso",
           "Acalma a mente",
           "Aumenta foco"
-        ]
+        ],
+        "insight": "A respiração quadrada é simples demais para ser levada a sério — até você experimentá-la em meio a uma crise de ansiedade. Quatro segundos para cada fase é tempo suficiente para interromper o ciclo de pânico e trazer o sistema nervoso de volta ao controle. Você tem essa ferramenta disponível 24 horas por dia, sempre. Já usou hoje?"
       },
       "praticas": [
         {
@@ -591,7 +598,8 @@
             "foco": "Segurança",
             "cor": "#f87171"
           }
-        ]
+        ],
+        "insight": "Meditação não é esvaziar a mente — é perceber que você não é seus pensamentos. Os chakras não são 'pontos de energia' místicos — são centros de processamento da sua experiência humana. Quando você medita com foco neles, está literalmente reorganizando sua percepção. Não precisa de 1 hora: 10 minutos diários transformam mais que 1 hora semanal."
       },
       "praticas": [
         {
@@ -647,7 +655,8 @@
             "desc": "Associado ao chakra do coração",
             "quando": "Amor e compaixão"
           }
-        ]
+        ],
+        "insight": "Mantras funcionam porque o som é vibração, e vibração molda matéria. Seu corpo é 70% água — e a água é profundamente influenciada por vibrações sonoras. Quando você entoa um mantra, não está 'orando' — está literalmente reestruturando seu campo energético. A diferença entre repetir mecanicamente e entoar com presença é a diferença entre ruído e transformação."
       },
       "praticas": [
         {
@@ -692,7 +701,8 @@
             "desc": "Muitos humanos (místicos, psicodélicos, meditação profunda) sentem o 'eu' dissolver e virar o Todo. O cérebro, quando certos circuitos são desligados, para de gerar a ilusão do 'eu separado'.",
             "citacao": "Você vira o universo experimentando a si mesmo."
           }
-        ]
+        ],
+        "insight": "A Jornada da Consciência não é uma subida linear — é uma espiral. Você passa pelos mesmos pontos em níveis cada vez mais profundos, até que um dia percebe que não é mais quem era. A pergunta não é 'onde você quer chegar?', mas 'você está disposto a abandonar quem você pensa que é para descobrir quem realmente é?'."
       },
       "praticas": [],
       "conexoes": [
@@ -724,7 +734,8 @@
         ],
         "citacoes": [
           "Não existe religião maior que a verdade. — Helena Blavatsky"
-        ]
+        ],
+        "insight": "Teosofia é 'Sabedoria Divina' — não uma coleção de crenças exóticas, mas a constatação de que todas as tradições espirituais apontam para a mesma verdade. O verdadeiro teste da teosofia não é intelectual: sua vida tornou-se mais lúcida, mais compassiva e mais desperta desde que você começou a estudá-la?"
       },
       "praticas": [],
       "conexoes": [
@@ -777,7 +788,8 @@
           "Melhoria do sistema imunológico",
           "Clareza mental e tomada de decisão",
           "Melhoria na saúde cardiovascular"
-        ]
+        ],
+        "insight": "Coerência cardíaca não é 'sentir-se bem' — é alinhamento fisiológico completo: coração, cérebro, sistema nervoso e hormonal em sincronia. Cinco minutos de respiração focada no coração podem reequilibrar o que horas de preocupação desregulam. É a ferramenta mais simples e subestimada de transformação disponível a qualquer momento."
       },
       "praticas": [
         {
@@ -888,7 +900,8 @@
         "citacoes": [
           "O que você faz é tão forte que não precisa do que você diz. — Desconhecido",
           "A vida verdadeira não se encontra — se cria, momento a momento."
-        ]
+        ],
+        "insight": "Vida Verdadeira começa quando você para de representar um papel para os outros — e para si mesmo. É assustador abandonar as máscaras porque você descobre que não sabe quem é sem elas. Mas é precisamente aí que o real começa. A pergunta corajosa: quantas máscaras você ainda está usando agora, neste exato momento?"
       },
       "praticas": [
         {
@@ -965,7 +978,8 @@
           "Conhece-te a ti mesmo e conhecerás o universo e os deuses.",
           "O Reino de Deus está dentro de vós.",
           "Eu e o Pai somos um — e vós também sois."
-        ]
+        ],
+        "insight": "A diferença entre seguir Jesus e despertar o Cristo interior é a diferença entre contemplar o cardápio e nutrir-se. Yeshua não veio fundar uma religião — veio demonstrar o que cada ser humano pode realizar. A pergunta não é 'o que Jesus faria?', mas 'quem sou eu quando o ego silencia?'."
       },
       "praticas": [
         {
@@ -1044,7 +1058,8 @@
         "citacoes": [
           "Ó Luz, em ti confiei desde o princípio... Não abandones a minha alma nas trevas exteriores.",
           "Levanta-te, ó Sophia, pois tua luz brilhou nas trevas e as trevas não a compreenderam."
-        ]
+        ],
+        "insight": "Pistis Sophia significa 'Fé-Sabedoria' — a união entre confiança e conhecimento. A queda e redenção da alma descrita no texto é seu próprio mito pessoal. Você já experimentou momentos de 'queda' (esquecimento de si) e de 'redenção' (insight súbito)? O texto é um espelho da sua própria jornada."
       },
       "praticas": [
         {
@@ -1138,7 +1153,8 @@
         },
         "citacoes": [
           "Onde estiverem dois, não estarão sem Deus; e onde houver um só, digo que estou com ele. Levanta a pedra e ali me encontrarás; parte o lenho e ali estou. — Evangelho de Tomé"
-        ]
+        ],
+        "insight": "O cristianismo primitivo era radicalmente diferente do que se tornou depois. Não havia hierarquia centralizada, credo obrigatório ou pecado original. Havia comunidades de prática, partilha de bens e busca direta pela transformação interior. Talvez a pergunta mais honesta seja: o que do cristianismo original ainda está vivo em você?"
       },
       "praticas": [
         {
@@ -1227,7 +1243,8 @@
           "Não existe religião maior que a verdade.",
           "A maior de todas as ilusões é a ilusão da separação.",
           "Tudo está interligado — cada pensamento, cada ação, cada vida afeta o Todo."
-        ]
+        ],
+        "insight": "Blavatsky foi uma das figuras mais controversas do esoterismo — acusada de fraude, mas também reverenciada como pionera. Menos importa a polêmica e mais importa o convite: investigar tudo por si mesmo. A Doutrina Secreta não pede fé — pede que você verifique na sua própria experiência se as leis do cosmos se aplicam ao seu microcosmo."
       },
       "praticas": [
         {
@@ -1386,7 +1403,8 @@
         "citacoes": [
           "A Kundalini não é uma metáfora. É o Fogo do Espírito Santo adormecido em cada ser humano.",
           "Sem a morte do ego, a serpente não sobe. Sem a transmutação, não há combustível. Sem o sacrifício, não há direção."
-        ]
+        ],
+        "insight": "Kundalini não é um poder mágico — é a energia da vida consciente de si mesma. Samael Aun Weor ensinou que o despertar dela exige pureza porque energia impura amplifica o que você é: se há ego, ele se fortalece; se há amor, ele se expande. O caminho não é buscar 'poderes' — é permitir que o fogo do espírito transforme o que precisa ser transformado. Você está pronto para essa transparência radical consigo mesmo?"
       },
       "praticas": [
         {
@@ -1500,7 +1518,8 @@
         "citacoes": [
           "O som é a vibração que conecta o denso ao sutil. Cada sílaba é uma chave para um estado de consciência.",
           "No silêncio após o som, encontra-se o que sempre esteve lá."
-        ]
+        ],
+        "insight": "Combinar chakras com mantras é como afinar cada corda de um instrumento individualmente. Cada chakra vibra numa frequência específica; cada mantra ressoa com essa frequência. Quando você vocaliza o som certo com a atenção no centro certo, algo se alinha. Não acredite — experimente. Cinco minutos com OM no coronário podem revelar mais que horas de leitura."
       },
       "praticas": [
         {
@@ -1738,7 +1757,8 @@
           "A consciência não é um epifenômeno do cérebro — é a tela sobre a qual o universo se projeta.",
           "Você não é a gota no oceano. Você é o oceano inteiro em uma gota. — Rumi",
           "O universo não é apenas mais estranho do que supomos — é mais estranho do que podemos supor. — J.B.S. Haldane"
-        ]
+        ],
+        "insight": "A pergunta 'Quem sou eu?' não tem resposta conceitual — é um bisturi que disseca todas as identidades falsas. Quando você pergunta genuinamente, sem esperar resposta, as camadas do ego começam a cair. Tente agora: silencie por um instante e pergunte 'Quem está consciente disto?'. Não responda. Apenas sinta o espaço que resta."
       },
       "praticas": [
         {
@@ -1804,7 +1824,8 @@
           "A vida não é um problema a ser resolvido, mas uma realidade a ser experimentada. — Soren Kierkegaard",
           "O sentido da vida é dar sentido à vida dos outros. — Viktor Frankl",
           "Somos poeira estelar contemplando as estrelas."
-        ]
+        ],
+        "insight": "O sentido da existência não é um enigma a ser resolvido intelectualmente — é uma vida a ser vivida com presença. As grandes tradições concordam: o sentido emerge quando você esquece de si mesmo servindo ao próximo, quando está completamente presente no agora, ou quando reconhece a unidade com o Todo. O sentido não se encontra — se realiza."
       },
       "praticas": [
         {
@@ -1879,7 +1900,8 @@
         "citacoes": [
           "O Pneuma não é uma relíquia da filosofia antiga para ser memorizada — é a realidade vibrante que você habita agora. Sinta-a no sopro.",
           "Não somos 'eus' separados flutuando no vazio — somos o vazio que se tornou consciente de si mesmo através da forma."
-        ]
+        ],
+        "insight": "Pneuma é o sopro que conecta o tempo todo o céu e a terra dentro de você. Cada inspiração traz o frescor do divino; cada expiração libera o que já não serve. Respirar conscientemente é o ato espiritual mais simples e mais profundo. Você já reparou que quando está presente na respiração, os problemas parecem dissolver-se no ar?"
       },
       "praticas": [
         {
@@ -1947,7 +1969,8 @@
           "A água é a substância mais suave da terra, mas pode penetrar a rocha mais dura. Assim é o Wu Wei.",
           "O sábio age sem forçar, ensina sem palavras, produz sem possuir.",
           "Se você está deprimido, está vivendo no passado. Se está ansioso, está vivendo no futuro. Se está em paz, está vivendo no presente."
-        ]
+        ],
+        "insight": "O Tao não se conquista — permite-se. O wu wei não é passividade: é ação alinhada com o fluxo da vida, sem esforço forçado. Você já experimentou momentos em que tudo flui sem esforço? O trabalho rende, as pessoas certas aparecem, as soluções surgem. Isso é o Tao agindo através de você. Confiar nesse fluxo é a prática."
       },
       "praticas": [
         {
@@ -2737,7 +2760,42 @@
             "nome": "Inteligência Cardíaca",
             "desc": "O coração possui seu próprio sistema neural (o \"cérebro do coração\") — 40.000 neurônios."
           }
-        ]
+        ],
+        "dicotomia": [
+          {
+            "polo": "SER",
+            "caracteristicas": [
+              "É verbo, não substantivo",
+              "Expansão contínua",
+              "Opera fora de métricas",
+              "Orientação magnética — nunca se 'alcança', sempre se orienta",
+              "Liberdade natural",
+              "Conexão com o fluxo universal"
+            ]
+          },
+          {
+            "polo": "TER",
+            "caracteristicas": [
+              "Acumulação de qualquer coisa",
+              "Existência em tempo linear",
+              "Corrida horizontal do nascimento à morte",
+              "Status, validação, experiências como ativos",
+              "'Evolução' impossível — só movimento horizontal",
+              "Aprisionamento no ego"
+            ]
+          }
+        ],
+        "felicidade_como_verbo": {
+          "tese": "A felicidade não é algo que você É, mas algo que você FAZ. Não é um estado a alcançar — é a textura do caminho quando se age em acordo com os próprios valores.",
+          "mecanica": "A motivação é a faísca — o COMPROMISSO é a brasa. A performance contínua não depende de 'sentir vontade', mas de decidir agir segundo seus valores. Cada ato de valor é um VOTO pela identidade que você deseja construir (James Clear).",
+          "citacao": "A felicidade não é o prêmio no fim da estrada — a felicidade é a textura da própria estrada quando você anda com propósito."
+        },
+        "citacoes": [
+          "Todos os caminhos só podem ser verdadeiramente percorridos primeiro no coração, com vontade consciente e focada.",
+          "A gratidão não é sentimento passivo — é disciplina ativa de reorientação para o que já existe.",
+          "Ser livre não é fazer o que quer — é quando todos entendem que com empatia, boa vontade e Amor — fazer pelo outro sem esperar nada em troca — isso nos conecta com o fluxo do universo."
+        ],
+        "insight": "A dicotomia entre ser e ter é a mais fundamental da existência. O modo 'ter' busca acumular, controlar, assegurar-se. O modo 'ser' simplesmente está presente. Nada que você possui — bens, títulos, relacionamentos — define quem você é. Quando tudo for removido, o que resta é o que realmente importa. Isso não é teoria: experimente ficar cinco minutos sem 'ter' nada, apenas 'sendo'."
       },
       "citacoes": [
         "\"O coração tem razões que a própria razão desconhece.\" — Blaise Pascal",
@@ -2781,7 +2839,42 @@
             "nome": "Além do Ego",
             "desc": "\"EU SOU\" não é o ego afirmando-se — é a Consciência Una reconhecendo-se através de você."
           }
-        ]
+        ],
+        "tres_filtros": [
+          {
+            "nome": "Filtro Biológico",
+            "desc": "O cérebro evoluiu para a sobrevivência, não para o despertar. Viés de negatividade, respostas automáticas de luta ou fuga, identificação com o corpo como identidade completa."
+          },
+          {
+            "nome": "Filtro Social",
+            "desc": "Programação cultural desde o nascimento: língua, crenças, valores, tabus. O 'segundo nascimento' na mente coletiva. O que você pensa que é 'você' é em grande parte o que a sociedade moldou."
+          },
+          {
+            "nome": "Filtro Emocional",
+            "desc": "Lentes coloridas por feridas não resolvidas. Reatividade emocional que distorce a percepção. O ego usa as emoções para manter o controle."
+          }
+        ],
+        "ferramentas_praticas": [
+          {
+            "nome": "Chama Violeta (Saint Germain)",
+            "desc": "O 'solvente universal' para detritos energéticos. Visualize uma chama violeta envolvendo seu corpo, dissolvendo padrões negativos, memórias dolorosas e bloqueios energéticos. Não é magia — é uma tecnologia vibracional de limpeza."
+          },
+          {
+            "nome": "Assunção do Estado (Neville Goddard)",
+            "desc": "O universo é um espelho que responde apenas a estados de consciência assumidos no presente. Para mudar sua realidade: assuma o estado da pessoa que já possui o que deseja. Sinta a realidade desse estado AGORA. O espelho (mundo) se ajustará."
+          },
+          {
+            "nome": "Decreto Sentido",
+            "desc": "Não é repetição mecânica. É falar com a autoridade divina. Ao dizer 'EU SOU...', sinta o peso, a verdade, a realidade do que está afirmando. O sentimento é o segredo."
+          }
+        ],
+        "citacoes": [
+          "EU SOU não é quem você é — EU SOU o que você cria quando se lembra de quem É.",
+          "Mude seu estado interior e o mundo exterior se reorganizará para corresponder.",
+          "Antes de Abraão existir, EU SOU. — Jesus (João 8:58)",
+          "EU SOU a porta. EU SOU o caminho. Não adoração — reconhecimento."
+        ],
+        "insight": "'Eu Sou' não é uma afirmação egoica quando usada com consciência — é a declaração da sua identidade mais profunda. Cada vez que você diz 'Eu sou ansioso', 'Eu sou incapaz', está programando sua realidade. Experimente: por um dia, substitua toda autodefinição limitante por 'Eu Sou', sem complemento. Apenas a presença pura. Observe o que acontece."
       },
       "citacoes": [
         "\"EU SOU o Caminho, a Verdade e a Vida.\" — Yeshua",
@@ -2825,7 +2918,33 @@
             "nome": "O Filtro do Tempo",
             "desc": "Passado e futuro são construções mentais que roubam o presente — o único momento que realmente existe."
           }
-        ]
+        ],
+        "integracao_pratica": {
+          "manha": [
+            "1. Acorde e sinta o EU SOU antes de qualquer pensamento",
+            "2. Pratique Pranayama Áureo (1:1.618:1)",
+            "3. Leia um verso do Tao Te Ching",
+            "4. Defina uma intenção para o dia (não uma meta — uma direção)"
+          ],
+          "dia": [
+            "1. Ao encontrar resistência: Wu Wei — flua, não force",
+            "2. Ao encontrar conflito: Pneuma — veja a centelha no outro",
+            "3. Ao sentir dispersão: Coração — respiração coerente",
+            "4. Ao julgar: Correspondência — o que isto reflete em mim?"
+          ],
+          "noite": [
+            "1. Exame Diário: 'Hoje vivi de acordo com o que sei?'",
+            "2. Visualize a Chama Violeta limpando o dia",
+            "3. Pratique a Meditação dos Corpos Sutis",
+            "4. Ao dormir: 'EU SOU enquanto durmo'"
+          ]
+        },
+        "citacoes": [
+          "O conhecimento que não se vive é apenas informação. A sabedoria que não se compartilha é luz sob o alqueire.",
+          "Não há um caminho para a verdade. O caminho É a verdade, momento a momento.",
+          "Viver sem filtros não é ver sem lentes — é saber que você está usando lentes e poder escolher trocá-las."
+        ],
+        "insight": "Viver sem filtros é o mais libertador e o mais assustador. Significa abandonar a imagem que você construiu — a 'persona' social — e aparecer como realmente é. As pessoas podem não gostar. Você pode perder relações. Mas ganha algo insubstituível: a paz de não precisar mais representar. O caminho do Camino Verdad é a coragem de ser visto como se é."
       },
       "citacoes": [
         "\"A verdade vos libertará.\" — Yeshua",
@@ -3760,7 +3879,115 @@
         "gnose-1",
         "pratica-diaria-1",
         "formas-pensamento-1",
-        "metacognicao-1"
+        "metacognicao-1",
+        "gnose-7"
+      ]
+    },
+    {
+      "id": "gnose-6",
+      "categoria_id": 1,
+      "titulo": "Personalidade, Essência e Ego",
+      "slug": "gnose-personalidade-essencia-ego",
+      "descricao": "Na Gnose, distinguem-se três aspectos fundamentais do ser humano: a Personalidade — a máscara social que vestimos para o mundo; a Essência — a centelha divina, o que realmente somos além de todos os papéis; e o Ego — os defeitos psicológicos que fragmentam a consciência. Compreender essa tríade é o primeiro passo para o verdadeiro autoconhecimento e a libertação interior.",
+      "nivel": "iniciante",
+      "duracao": 20,
+      "tags": [
+        "gnose",
+        "personalidade",
+        "essencia",
+        "ego",
+        "psicologia"
+      ],
+      "fonte": "Tradição Gnóstica / Samael Aun Weor",
+      "licenca": "Domínio Público",
+      "conteudo": {
+        "definicao": "Na Gnose, distinguem-se três aspectos fundamentais no ser humano: a Personalidade (a máscara que usamos socialmente), a Essência (a centelha divina, o que realmente somos) e o Ego (o conjunto de defeitos psicológicos que aprisionam a consciência).",
+        "conceitos": [
+          {
+            "termo": "Personalidade",
+            "def": "A máscara social, o conjunto de papéis, comportamentos e identificações que adotamos para viver em sociedade. Não é quem realmente somos."
+          },
+          {
+            "termo": "Essência",
+            "def": "A centelha divina, o Ser interior, a consciência desperta. É o que resta quando dissolvemos o ego."
+          },
+          {
+            "termo": "Ego",
+            "def": "Os 'eus' psicológicos — raiva, orgulho, medo, luxúria, ciúme — que fragmentam a consciência e causam sofrimento."
+          }
+        ],
+        "analogia": "A personalidade é como uma roupa que vestimos para o mundo. A essência é o corpo real debaixo da roupa. O ego são as manchas e sujeiras que precisam ser lavadas.",
+        "insight": "Grande parte do sofrimento humano vem de nos identificarmos com a personalidade e o ego, esquecendo a essência. O trabalho gnóstico é justamente o inverso: desidentificar-se do falso para redescobrir o verdadeiro.",
+        "praticas_diarias": [
+          {
+            "nome": "Auto-observação",
+            "desc": "Observe-se durante o dia: quando a raiva surge, quando o orgulho fala, quando o medo domina. Apenas observe sem julgar."
+          },
+          {
+            "nome": "Auto-indagação",
+            "desc": "Pergunte-se: 'Quem sou eu realmente?' 'O que resta quando tiro todos os papéis que represento?'"
+          }
+        ]
+      },
+      "conexoes": [
+        "gnose-1",
+        "psicologia-revolucionaria-1",
+        "kundalini-2"
+      ]
+    },
+    {
+      "id": "gnose-7",
+      "categoria_id": 1,
+      "titulo": "Mestres Gnósticos: Samael e a Loja Branca",
+      "slug": "gnose-mestres-samael-loja-branca",
+      "descricao": "Os Mestres Gnósticos são figuras espirituais que coordenam o despertar da consciência humana. No Movimento Gnóstico Cristão Universal, destacam-se V.M. Samael Aun Weor (fundador, autor de mais de 75 livros sobre esoterismo e a Revolução da Consciência), V.M. Lakshmi (restauradora dos grupos gnósticos mundiais) e V.M. Michael (transmissor da mensagem na Europa). Este saber apresenta quem são, seus ensinamentos e o papel da Loja Branca na evolução espiritual.",
+      "nivel": "avancado",
+      "duracao": 20,
+      "tags": [
+        "gnose",
+        "mestres",
+        "samael",
+        "loja-branca",
+        "esoterismo"
+      ],
+      "fonte": "Movimento Gnóstico Cristão Universal",
+      "licenca": "Domínio Público",
+      "conteudo": {
+        "definicao": "Os Mestres Gnósticos são figuras espirituais veneradas nas tradições gnósticas modernas como guias que coordenam o despertar da consciência humana. No Movimento Gnóstico Cristão Universal, fundado por Samael Aun Weor, destacam-se três mestres centrais.",
+        "personagens": [
+          {
+            "nome": "V.M. Samael Aun Weor",
+            "descricao": "Fundador das Escolas Gnósticas, autor de mais de 75 livros sobre esoterismo, responsável pela divulgação da 'Revolução da Consciência'. Considerado o Avatara da Era de Aquário."
+          },
+          {
+            "nome": "V.M. Lakshmi",
+            "descricao": "Mestre designada para restaurar e confederar os grupos gnósticos mundiais, revelou ensinamentos como as 'Jóias do Dragão Amarelo'."
+          },
+          {
+            "nome": "V.M. Michael",
+            "descricao": "Discípulo de Lakshmi, focado na transmissão da mensagem gnóstica na Europa, especialmente na Grécia."
+          }
+        ],
+        "conceitos": [
+          {
+            "termo": "Loja Branca",
+            "def": "Irmandade espiritual de mestres ascendedos que guiam a evolução da humanidade. Inclui figuras como Eliphas Lévi, Helena Blavatsky, Rudolf Steiner e Arnold Krumm-Heller."
+          },
+          {
+            "termo": "Raio Maia",
+            "def": "Tradição esotérica ligada à América do Sul e aos templos da Deusa Natureza. Mestres como Kitichi, Varuna, Paralda e Kalusuanga regem os elementos e a medicina ancestral."
+          },
+          {
+            "termo": "Revolução da Consciência",
+            "def": "Processo prático de auto-observação, eliminação de defeitos e desenvolvimento de virtudes que leva à auto-realização."
+          }
+        ],
+        "insight": "Verdadeiros mestres raramente buscam discípulos em massa, riqueza ou adoração. Eles apontam para a consciência do buscador, não para si mesmos. A transformação real vem da prática direta."
+      },
+      "conexoes": [
+        "psicologia-revolucionaria-1",
+        "teosofia-2",
+        "kundalini-2"
       ]
     }
   ],

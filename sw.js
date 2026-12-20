@@ -40,7 +40,7 @@
  *  Toda vez que mudamos os arquivos do site, devemos
  *  incrementar CACHE_VERSION para forçar atualização.
  */
-const CACHE_NOME = 'saberes-wiki-cache-v2';
+const CACHE_NOME = 'saberes-wiki-cache-v3';
 
 /*
  * ──────────────────────────────────────────────────────────
@@ -61,12 +61,16 @@ const ARQUIVOS_PRECACHE = [
   '/',
   '/index.html',
   '/wiki.html',
+  '/apocrifos.html',
+  '/icons/icon.svg',
   '/css/style.css',
   '/js/app.js',
   '/js/db.js',
   '/database/dados-unificados.json',
   '/manifest.json'
 ];
+/* Obs.: database/apocrifos.json (3,7 MB) NÃO vai no pré-cache de propósito —
+   o fetch network-first abaixo o cacheia automaticamente na primeira visita. */
 
 /*
  * ──────────────────────────────────────────────────────────

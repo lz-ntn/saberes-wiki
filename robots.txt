@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saberes-de-coracao.org/sitemap.xml

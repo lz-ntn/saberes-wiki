@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca Apócrifa — Saberes de Coração</title>
+  <meta name="description" content="Biblioteca de 93 textos apócrifos integrais — evangelhos, testamentos dos patriarcas, revelações e escritos gnósticos dos primeiros séculos">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .apo-chips { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:1.2rem; }
+    .apo-chip { background:var(--bg-card); border:1px solid var(--border); color:var(--text-dim); border-radius:999px; padding:.32rem .85rem; font-size:.8rem; cursor:pointer; transition:var(--transition); font-family:inherit; }
+    .apo-chip:hover { border-color:#9b59b6; color:var(--text); }
+    .apo-chip.ativo { background:rgba(155,89,182,.16); border-color:#9b59b6; color:var(--text); font-weight:600; }
+    .apo-contagem { font-size:.82rem; color:var(--text-dim); margin-bottom:1rem; }
+    .apo-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1rem; }
+    .apo-card { background:var(--bg-card); border:1px solid var(--border); border-left:3px solid #9b59b6; border-radius:8px; padding:1rem; display:flex; flex-direction:column; gap:.45rem; cursor:pointer; transition:var(--transition); }
+    .apo-card:hover { background:var(--bg-hover); transform:translateY(-2px); }
+    .apo-card h3 { font-size:.93rem; line-height:1.35; }
+    .apo-card .meta { font-size:.74rem; color:var(--text-dim); }
+    .apo-card .desc { font-size:.82rem; color:var(--text-dim); line-height:1.55; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+    .apo-card .tags { display:flex; gap:.3rem; flex-wrap:wrap; }
+    .apo-card .ler { font-size:.82rem; color:#9b59b6; margin-top:auto; }
+    .apo-overlay { position:fixed; inset:0; background:rgba(0,0,0,.72); backdrop-filter:blur(3px); z-index:1000; display:none; justify-content:center; align-items:flex-start; padding:2rem 1rem; overflow-y:auto; }
+    .apo-overlay.aberto { display:flex; }
+    .apo-modal { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); max-width:840px; width:100%; box-shadow:var(--shadow); }
+    .apo-modal-cab { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; padding:1.2rem 1.4rem; border-bottom:1px solid var(--border); position:sticky; top:0; background:var(--bg-card); border-radius:var(--radius) var(--radius) 0 0; z-index:2; }
+    .apo-modal-cab h2 { font-size:1.12rem; line-height:1.4; }
+    .apo-fechar { background:none; border:1px solid var(--border); color:var(--text-dim); border-radius:6px; width:34px; height:34px; cursor:pointer; flex-shrink:0; font-size:1rem; }
+    .apo-fechar:hover { color:var(--text); border-color:#9b59b6; }
+    .apo-corpo { padding:1.4rem; }
+    .apo-fonte { font-size:.8rem; color:var(--text-dim); margin-bottom:1rem; }
+    .apo-def { font-size:.92rem; color:var(--text); background:rgba(155,89,182,.08); border-left:3px solid #9b59b6; padding:.85rem 1rem; border-radius:0 6px 6px 0; margin-bottom:1.3rem; line-height:1.65; }
+    .apo-texto { white-space:pre-wrap; overflow-wrap:break-word; font-size:.92rem; line-height:1.9; color:var(--text-dim); max-height:58vh; overflow-y:auto; padding-right:.6rem; }
+    .apo-info { margin-top:1.2rem; font-size:.75rem; color:var(--text-dim); border-top:1px solid var(--border); padding-top:.85rem; }
+    .apo-vazio { text-align:center; padding:3rem 1rem; color:var(--text-dim); }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <a href="index.html" class="logo" aria-label="Voltar ao início">
+        <span>📜</span>
+        <span class="logo-text">Biblioteca Apócrifa</span>
+      </a>
+      <div class="header-actions">
+        <a href="wiki.html" class="btn-icon" title="Índice Wiki" aria-label="Índice Wiki">🗂️</a>
+        <a href="index.html#biblioteca" class="btn-icon" title="Biblioteca de Saberes" aria-label="Biblioteca de Saberes">📚</a>
+        <a href="index.html" class="btn-icon" title="Início" aria-label="Início">🏠</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main-content">
+    <section class="hero">
+      <h1>📜 Biblioteca Apócrifa</h1>
+      <p>Textos que não entraram no cânon — evangelhos, testamentos dos patriarcas, apocalipses, revelações gnósticas e escritos dos primeiros séculos. Fuentes primárias para o estudo dos Saberes.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-num" id="statTextos">—</div><div class="hero-stat-label">Textos</div></div>
+        <div class="hero-stat"><div class="hero-stat-num" id="statCats">—</div><div class="hero-stat-label">Grupos</div></div>
+        <div class="hero-stat"><div class="hero-stat-num" id="statPaginas">—</div><div class="hero-stat-label">Páginas (~)</div></div>
+      </div>
+    </section>
+
+    <div class="search-box">
+      <input type="text" id="apoBusca" placeholder="Buscar por título, descrição ou tag... (ex.: tomé, enoque, testamento)" aria-label="Buscar textos apócrifos">
+    </div>
+
+    <nav class="apo-chips" id="apoChips" aria-label="Categorias"></nav>
+    <div class="apo-contagem" id="apoContagem"></div>
+    <div class="apo-grid" id="apoGrid">
+      <div class="loading">Carregando 93 textos...</div>
+    </div>
+  </main>
+
+  <div class="apo-overlay" id="apoOverlay" role="dialog" aria-modal="true" aria-labelledby="apoTitulo">
+    <div class="apo-modal">
+      <div class="apo-modal-cab">
+        <h2 id="apoTitulo"></h2>
+        <button class="apo-fechar" id="apoFechar" aria-label="Fechar leitor">✕</button>
+      </div>
+      <div class="apo-corpo">
+        <div class="apo-fonte" id="apoFonte"></div>
+        <div class="apo-def" id="apoDef"></div>
+        <div class="apo-texto" id="apoTexto"></div>
+        <div class="apo-info" id="apoInfo"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ── Taxonomia (regras do projeto remoto saberes-de-coracao, com acentos corrigidos) ── */
+    const CATEGORIA_RULES = [
+      { id: 'gnosticos', label: 'Gnósticos', icon: '🔮', match: t => (t.tags || []).some(tag => ['gnostico', 'pistis-sophia', 'pistis', 'sophia', 'nag-hammadi'].includes(tag)) || /gnostico|pistis|sophia|valentino|felipe/i.test(t.titulo) },
+      { id: 'apocalipticos', label: 'Apocalípticos', icon: '🔥', match: t => (t.tags || []).some(tag => ['apocalipse', 'enoch', 'enoque'].includes(tag)) || /apocalipse|enoch|enoque/i.test(t.titulo) },
+      { id: 'patriarcas', label: 'Patriarcas', icon: '🕊️', match: t => (t.tags || []).includes('testamento') || /testamento.*(aser|benjamim|dan|gad|issacar|jose|juda|levi|ruben|zebulom|abraham|simeao|nephtali|moises)/i.test(t.titulo) || /patriarcas|adao e eva|jubileus|melquisedeque|asenath|caverna dos tesouros|diluvio|gilgamesh/i.test(t.titulo) },
+      { id: 'infancia', label: 'Infância de Jesus', icon: '👶', match: t => /infancia/i.test(t.titulo) || /pseudo-mateus|pseudo-tome|proto-evangelho|jose carpinteiro|passagem.*virgem.*maria/i.test(t.titulo) },
+      { id: 'paixao', label: 'Paixão e Pilatos', icon: '⚖️', match: t => /pilatos|herodes|tiberio|vinganca|salvador|julgamento|condenacao|sentenca|declaracoes.*jose.*arimateia|nicodemus|descida.*cristo.*inferno/i.test(t.titulo) || ((t.tags || []).includes('carta') && /pilatos|herodes|tiberio/i.test(t.titulo)) },
+      { id: 'cartas', label: 'Cartas e Epístolas', icon: '✉️', match: t => (t.tags || []).some(x => ['carta', 'epistola'].includes(x)) || /carta|epistola|correspondencia|abgaro|clemente/i.test(t.titulo) },
+      { id: 'oracoes', label: 'Orações e Salmos', icon: '🙏', match: t => (t.tags || []).some(x => ['oracao', 'salmo'].includes(x)) || /oracao|salmo|essenios/i.test(t.titulo) },
+      { id: 'atos', label: 'Atos', icon: '📖', match: t => (t.tags || []).includes('atos') || /atos.*(paulo|tecla|joao|pedro|tome)/i.test(t.titulo) },
+      { id: 'patristica', label: 'Patrística', icon: '⛪', match: t => /didache|pastor.*hermas|aristeides|policarpo|discurso.*domingo|apologia|clemente|justino|taciano|inacio|didaque/i.test(t.titulo) && !(t.tags || []).includes('carta') },
+    ];
+    const GERAL = { id: 'geral', label: 'Geral', icon: '📜' };
+    function categoriaInfo(t) {
+      for (const c of CATEGORIA_RULES) { try { if (c.match(t)) return c; } catch (e) { /* regra falhou — segue */ } }
+      return GERAL;
+    }
+
+    const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const paginas = (t) => Math.max(1, Math.round(((t.texto_integral || '').length) / 1800));
+
+    let TEXTOS = [], CAT = 'all', BUSCA = '';
+    const $ = (id) => document.getElementById(id);
+
+    async function iniciar() {
+      try {
+        const r = await fetch('database/apocrifos.json');
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const d = await r.json();
+        TEXTOS = (d.textos || []).map((t) => Object.assign(t, { _cat: categoriaInfo(t) }));
+      } catch (e) {
+        $('apoGrid').innerHTML = '<div class="apo-vazio">😕 Não foi possível carregar database/apocrifos.json.<br><span style="font-size:.8rem">' + esc(e.message) + '</span></div>';
+        return;
+      }
+      const chars = TEXTOS.reduce((a, t) => a + (t.texto_integral || '').length, 0);
+      const grupos = new Set(TEXTOS.map((t) => t._cat.id));
+      $('statTextos').textContent = TEXTOS.length;
+      $('statCats').textContent = grupos.size;
+      $('statPaginas').textContent = Math.round(chars / 1800);
+      renderChips();
+      renderGrid();
+      if (location.hash.length > 1) abrirPorSlug(decodeURIComponent(location.hash.slice(1)));
+    }
+
+    function renderChips() {
+      const contagem = {};
+      TEXTOS.forEach((t) => { contagem[t._cat.id] = (contagem[t._cat.id] || 0) + 1; });
+      const cats = [...new Set(TEXTOS.map((t) => t._cat.id))];
+      let html = `<button class="apo-chip ${CAT === 'all' ? 'ativo' : ''}" data-cat="all">📚 Todos (${TEXTOS.length})</button>`;
+      for (const id of cats) {
+        const c = TEXTOS.find((t) => t._cat.id === id)._cat;
+        html += `<button class="apo-chip ${CAT === id ? 'ativo' : ''}" data-cat="${id}">${c.icon} ${esc(c.label)} (${contagem[id]})</button>`;
+      }
+      $('apoChips').innerHTML = html;
+      $('apoChips').querySelectorAll('.apo-chip').forEach((b) => {
+        b.addEventListener('click', () => { CAT = b.dataset.cat; renderChips(); renderGrid(); });
+      });
+    }
+
+    function filtrados() {
+      const q = BUSCA.toLowerCase();
+      return TEXTOS
+        .filter((t) => CAT === 'all' || t._cat.id === CAT)
+        .filter((t) => !q || t.titulo.toLowerCase().includes(q) || (t.descricao || '').toLowerCase().includes(q) || (t.definicao || '').toLowerCase().includes(q) || (t.tags || []).some((g) => g.toLowerCase().includes(q)))
+        .sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR'));
+    }
+
+    function renderGrid() {
+      const res = filtrados();
+      $('apoContagem').textContent = res.length + (res.length === 1 ? ' texto' : ' textos') + (BUSCA ? ` para "${BUSCA}"` : '') + (CAT !== 'all' ? ` · ${TEXTOS.find((t) => t._cat.id === CAT)._cat.label}` : '');
+      if (!res.length) {
+        $('apoGrid').innerHTML = '<div class="apo-vazio">Nenhum texto encontrado.</div>';
+        return;
+      }
+      $('apoGrid').innerHTML = res.map((t) => {
+        const tags = (t.tags || []).slice(0, 4).map((g) => `<span class="tag">${esc(g)}</span>`).join('');
+        return `<article class="apo-card" data-slug="${esc(t.slug)}" tabindex="0" role="button" aria-label="Ler ${esc(t.titulo)}">
+          <h3>${t._cat.icon} ${esc(t.titulo)}</h3>
+          <div class="meta">${esc(t.fonte || 'Apócrifos')} · ${esc(t.nivel || '')} · ≈ ${paginas(t)} pág.</div>
+          <div class="desc">${esc(t.definicao || t.descricao || '')}</div>
+          <div class="tags">${tags}</div>
+          <span class="ler">Ler →</span>
+        </article>`;
+      }).join('');
+      $('apoGrid').querySelectorAll('.apo-card').forEach((card) => {
+        card.addEventListener('click', () => abrirPorSlug(card.dataset.slug));
+        card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirPorSlug(card.dataset.slug); } });
+      });
+    }
+
+    function abrirPorSlug(slug) {
+      const t = TEXTOS.find((x) => x.slug === slug);
+      if (!t) return;
+      $('apoTitulo').textContent = `${t._cat.icon} ${t.titulo}`;
+      $('apoFonte').textContent = `${t.fonte || 'Textos Apócrifos'} · ${t.nivel || ''} · leitura ≈ ${paginas(t)} páginas · ${t._cat.label}`;
+      const def = $('apoDef');
+      if (t.definicao) { def.textContent = t.definicao; def.style.display = ''; } else { def.style.display = 'none'; }
+      $('apoTexto').textContent = t.texto_integral || '(texto integral não disponível nesta edição)';
+      $('apoInfo').textContent = `${(t.tags || []).join(' · ')} — Licença: ${t.licenca || 'Domínio Público'}. Esc para fechar.`;
+      $('apoOverlay').classList.add('aberto');
+      document.body.style.overflow = 'hidden';
+      history.replaceState(null, '', '#' + encodeURIComponent(t.slug));
+    }
+
+    function fecharLeitor() {
+      $('apoOverlay').classList.remove('aberto');
+      document.body.style.overflow = '';
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+
+    $('apoFechar').addEventListener('click', fecharLeitor);
+    $('apoOverlay').addEventListener('click', (e) => { if (e.target === $('apoOverlay')) fecharLeitor(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharLeitor(); });
+
+    let timerBusca = null;
+    $('apoBusca').addEventListener('input', function () {
+      clearTimeout(timerBusca);
+      timerBusca = setTimeout(() => { BUSCA = this.value.trim(); renderGrid(); }, 200);
+    });
+
+    iniciar();
+  </script>
+</body>
+</html>
